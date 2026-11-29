@@ -24,6 +24,8 @@ class SamplesListingViewAdapter(object):
         if not is_installed():
             return
 
+        self.listing.columns["getClientSampleID"]["title"] = _("Lab no")
+
         cast_date = [
             (
                 "CastDate",

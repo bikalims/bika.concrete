@@ -1,6 +1,8 @@
 
 # -*- coding: utf-8 -*-
 
+from cgi import escape as html_escape
+
 from zope.component import adapts
 from zope.interface import implements
 
@@ -83,6 +85,12 @@ class SamplesListingViewAdapter(object):
         if not is_installed():
             return item
         obj = api.get_object(obj)
+        lab_no = obj.getClientSampleID()
+        if lab_no:
+            item["replace"]["getClientSampleID"] = get_link(
+                obj.absolute_url(), html_escape(lab_no)
+            )
+
         cast_date = obj.Schema()["CastDate"].getAccessor(obj)()
         if cast_date:
             item["CastDate"] = ulocalized_time(cast_date, long_format=1)
